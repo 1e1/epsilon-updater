@@ -73,6 +73,8 @@ Doubles-clics sans rien compiler (`packaging/launchers/`) :
 
 ## Premier lancement d'un binaire NON signé (le « développeur non identifié »)
 
+> Version utilisateur, pas à pas : [`FAQ.md`](../../FAQ.md).
+
 Aucun compte payant → l'OS affiche un avertissement **une seule fois** :
 
 | OS | Message | Contournement (une fois) |

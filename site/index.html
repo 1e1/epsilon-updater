@@ -138,6 +138,10 @@
   .older a:hover { border-color:var(--accent); }
   .dl-note { margin-top:16px; color:var(--muted); font-size:.9rem; }
   .dl-note code { word-break:break-all; user-select:all; }
+  #faq details.faq { border-top:1px solid var(--line, rgba(127,127,127,.25)); padding:12px 0; }
+  #faq details.faq summary { cursor:pointer; font-weight:700; }
+  #faq details.faq p { margin:10px 0 0; color:var(--muted); }
+  #faq code { word-break:break-all; user-select:all; }
 
   /* Features */
   .feat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:16px; }
@@ -252,8 +256,19 @@
     <p class="dl-note">
       <span id="ver"></span>
       <span data-i18n="dl_unsigned">Binaires non signés (pas de compte de signature payant) : au premier lancement, votre système affiche un avertissement (sur macOS : « Apple ne peut pas vérifier… »). Sur Mac, cette ligne collée dans le Terminal installe l'app sans aucune alerte : <code>curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash</code></span>
-      <a href="https://github.com/1e1/epsilon-updater/blob/HEAD/docs/05-packaging-ui/desktop-app.md" target="_blank" rel="noopener" data-i18n="dl_help">Comment l'ouvrir →</a>
+      <a href="https://github.com/1e1/epsilon-updater/blob/HEAD/FAQ.md" target="_blank" rel="noopener" data-i18n="dl_help">Comment l'ouvrir →</a>
     </p>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faq_h">Questions fréquentes</h2>
+    <details class="faq"><summary data-i18n="faq1_q">macOS refuse d'ouvrir l'app : « Apple ne peut pas vérifier… »</summary>
+      <p data-i18n="faq1_a">L'app n'est pas abîmée : elle n'est simplement pas notarisée (cela exige un compte développeur payant). <strong>macOS 12 à 14</strong> : dans le Finder, <strong>clic droit sur l'app → Ouvrir</strong>, puis <strong>Ouvrir</strong> dans l'alerte. <strong>macOS 15 et plus</strong> : double-cliquer, fermer l'alerte, puis <strong>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</strong>. Une seule fois ; ensuite le double-clic suffit.</p></details>
+    <details class="faq"><summary data-i18n="faq2_q">Installer sur Mac sans aucune alerte</summary>
+      <p data-i18n="faq2_a">Coller dans le Terminal : <code>curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash</code>. Le bon fichier est choisi, installé dans ~/Applications et ouvert ; macOS ne contrôle que les fichiers téléchargés par un navigateur.</p></details>
+    <details class="faq"><summary data-i18n="faq3_q">Windows : « Windows a protégé votre PC »</summary>
+      <p data-i18n="faq3_a">Cliquer <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>. Une seule fois.</p></details>
+    <p class="dl-note"><a href="https://github.com/1e1/epsilon-updater/blob/HEAD/FAQ.md" target="_blank" rel="noopener" data-i18n="faq_more">Toutes les questions →</a></p>
   </section>
 </main>
 
@@ -303,6 +318,14 @@
     dl_ed: "App edition", dl_sig: "What your browser reveals", dl_all_t: "All files in this release",
     dl_unsigned: "Unsigned binaries (no paid signing account): on first launch your system shows a warning (on macOS: “Apple cannot check it…”). On a Mac, this line pasted into Terminal installs the app with no warning at all: <code>curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash</code>",
     dl_help: "How to open it →",
+    faq_h: "Frequently asked questions",
+    faq1_q: "macOS won't open the app: “Apple cannot check it…”",
+    faq1_a: "The app is not damaged: it simply isn't notarized (that needs a paid developer account). <strong>macOS 12 to 14</strong>: in Finder, <strong>right-click the app → Open</strong>, then <strong>Open</strong> in the alert. <strong>macOS 15 and later</strong>: double-click, close the alert, then <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. Only once; a double-click works afterwards.",
+    faq2_q: "Install on a Mac with no warning at all",
+    faq2_a: "Paste into Terminal: <code>curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash</code>. The right file is picked, installed into ~/Applications and opened; macOS only checks files downloaded by a browser.",
+    faq3_q: "Windows: “Windows protected your PC”",
+    faq3_a: "Click <strong>More info</strong>, then <strong>Run anyway</strong>. Only once.",
+    faq_more: "All questions →",
     fl1: "Source code", fl2: "Documentation", fl3: "Releases", fl4: "Disclaimer", fl5: "Security",
     foot: "Independent project, not affiliated with NumWorks SAS. “NumWorks” is a trademark of its owner, used descriptively. Licensed under MIT — with no warranty."
   };

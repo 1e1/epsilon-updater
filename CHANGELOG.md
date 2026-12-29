@@ -18,6 +18,10 @@ Toutes les modifications notables de ce projet sont documentées ici. Le format 
   « Apple ne peut pas vérifier… », ce qu'aucun script livré dans le zip ne peut obtenir sans
   notarisation. Le README et la page de téléchargement du site la donnent ; le site annonce
   désormais macOS 12 (au lieu de 13) pour la fenêtre native.
+- **FAQ.** `FAQ.md` (et une section « Questions fréquentes » sur le site) : l'alerte macOS « Apple
+  ne peut pas vérifier… » se passe par **clic droit → Ouvrir** jusqu'à macOS 14 (vérifié sur un
+  Mac Intel sous Monterey), par Réglages → Ouvrir quand même à partir de macOS 15 ; installation
+  sans alerte, choix du fichier, Windows, Linux, calculatrice non détectée.
 - **Page de release muette.** Chaque release reprend maintenant `.github/release-notes.md` : quel
   zip choisir selon le système, et comment passer l'avertissement d'app non signée (le
   contournement diffère à partir de macOS 15).

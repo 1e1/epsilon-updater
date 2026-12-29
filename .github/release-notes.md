@@ -28,6 +28,8 @@ pour l'édition figée.
 
 ## Premier lancement : l'app n'est pas signée
 
+Tous les cas, pas à pas : **[FAQ](https://github.com/1e1/epsilon-updater/blob/main/FAQ.md)**.
+
 Le projet n'a pas de compte développeur payant : macOS et Windows affichent un avertissement
 **la première fois seulement**.
 

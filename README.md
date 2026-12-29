@@ -20,8 +20,8 @@ système (V2, canal de compatibilité).
 
 **Installer** : le zip qui convient se choisit sur la [page de téléchargement](https://1e1.github.io/epsilon-updater/#download)
 ou dans les [releases](https://github.com/1e1/epsilon-updater/releases/latest). Les binaires ne
-sont pas signés (pas de compte développeur payant) : le système avertit au premier lancement, voir
-[`desktop-app.md`](docs/05-packaging-ui/desktop-app.md). Sur Mac, cette ligne dans le Terminal
+sont pas signés (pas de compte développeur payant) : le système avertit au premier lancement. Sur
+Mac, **clic droit sur l'app → Ouvrir** ; tous les cas sont dans la **[FAQ](FAQ.md)**. Sur Mac, cette ligne dans le Terminal
 installe et ouvre l'app **sans aucune alerte** (`--native` après `bash -s --` pour la fenêtre) :
 
 ```bash
