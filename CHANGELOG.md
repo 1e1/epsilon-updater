@@ -12,6 +12,11 @@ Toutes les modifications notables de ce projet sont documentées ici. Le format 
   shiboken6 et les liaisons exigent en réalité macOS 26.0 (Qt : 14.4), alors que l'app annonçait
   macOS 12.0. Elle démarrait puis s'arrêtait au chargement de Qt. PySide6 est désormais figé à
   6.9.3 sur macOS (plancher réel : 12.0), et la CI vérifie ce plancher sur les binaires livrés.
+- **macOS : installation sans alerte Gatekeeper.** `scripts/install-macos.sh`, à lancer par
+  `curl … | bash`, télécharge le bon zip (architecture, version de macOS, édition), l'installe
+  dans `~/Applications` et l'ouvre. Rien n'étant mis en quarantaine, macOS n'affiche pas l'alerte
+  « Apple ne peut pas vérifier… », ce qu'aucun script livré dans le zip ne peut obtenir sans
+  notarisation.
 - **Page de release muette.** Chaque release reprend maintenant `.github/release-notes.md` : quel
   zip choisir selon le système, et comment passer l'avertissement d'app non signée (le
   contournement diffère à partir de macOS 15).

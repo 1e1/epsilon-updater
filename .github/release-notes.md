@@ -13,6 +13,19 @@
 En cas de doute, l'édition **navigateur** (sans `native` dans le nom) est celle qui fonctionne
 sur le plus de machines.
 
+## macOS : installer sans alerte (recommandé)
+
+Coller cette ligne dans le **Terminal** : elle choisit le bon zip pour ce Mac, l'installe dans
+`~/Applications` et l'ouvre, **sans avertissement de sécurité** (un fichier téléchargé par `curl`
+n'est pas mis en quarantaine).
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash
+```
+
+Ajouter ` -s -- --native` après `bash` pour la fenêtre native (macOS 12+), ou ` -s -- --legacy`
+pour l'édition figée.
+
 ## Premier lancement : l'app n'est pas signée
 
 Le projet n'a pas de compte développeur payant : macOS et Windows affichent un avertissement

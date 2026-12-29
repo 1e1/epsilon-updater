@@ -82,6 +82,12 @@ Aucun compte payant → l'OS affiche un avertissement **une seule fois** :
 | Windows | « Windows a protégé votre PC » (SmartScreen) | **Informations complémentaires → Exécuter quand même** |
 | Linux | — | `chmod +x "NumWorks Updater"` puis lancer (selon le gestionnaire de fichiers) |
 
+**macOS sans aucune alerte** : `curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash`.
+Gatekeeper ne bloque que les fichiers marqués `com.apple.quarantine`, que les navigateurs posent
+et que `curl` ne pose pas. Le script choisit l'édition et l'architecture, installe dans
+`~/Applications` puis ouvre l'app. Un `.command` livré dans le zip ne servirait à rien : il hérite
+de la quarantaine et Gatekeeper le bloque comme l'app.
+
 ## Comportement de l'app
 
 - Démarre le serveur local sur un **port libre** (127.0.0.1) et **ouvre le navigateur**.
