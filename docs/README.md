@@ -25,6 +25,10 @@ contient les specs brutes réutilisables (protocole, API, captures).
 | 7 — IHM native (V3) | [`05-packaging-ui/native-ui-implementation.md`](05-packaging-ui/native-ui-implementation.md) | Fenêtre native Qt Quick pilotant le cœur en direct (sans serveur HTTP) — étude, zoning, implémentation |
 | Canal figé | [`05-packaging-ui/legacy-channel.md`](05-packaging-ui/legacy-channel.md) | Binaires pour anciens systèmes (macOS 10.12, glibc 2.17, Windows 8.1) : outillage épinglé, planchers vérifiés sur les octets livrés |
 
+## Utiliser
+
+- [`FAQ.md`](../FAQ.md) — installer et lancer l'app : alerte macOS (clic droit → Ouvrir), installation sans alerte, quel fichier choisir, calculatrice non détectée.
+
 ## Contribuer
 
 - [`07-contributing/`](07-contributing/README.md) — **guide illustré du contributeur** : référencer

@@ -73,13 +73,22 @@ Doubles-clics sans rien compiler (`packaging/launchers/`) :
 
 ## Premier lancement d'un binaire NON signé (le « développeur non identifié »)
 
+> Version utilisateur, pas à pas : [`FAQ.md`](../../FAQ.md).
+
 Aucun compte payant → l'OS affiche un avertissement **une seule fois** :
 
 | OS | Message | Contournement (une fois) |
 |----|---------|--------------------------|
-| macOS | « développeur non identifié » | **Clic droit → Ouvrir** → Ouvrir. (ou `xattr -dr com.apple.quarantine "NumWorks Updater.app"`) |
+| macOS 12 – 14 | « Apple ne peut pas vérifier qu'il ne contient pas de logiciel malveillant » (ou « développeur non identifié ») | **Clic droit → Ouvrir** → Ouvrir. (ou `xattr -dr com.apple.quarantine "NumWorks Updater.app"`) |
+| macOS 15 + | « Apple n'a pas pu vérifier… » | Clic droit → Ouvrir ne suffit plus : **Réglages Système → Confidentialité et sécurité → Ouvrir quand même** (ou la commande `xattr` ci-dessus) |
 | Windows | « Windows a protégé votre PC » (SmartScreen) | **Informations complémentaires → Exécuter quand même** |
 | Linux | — | `chmod +x "NumWorks Updater"` puis lancer (selon le gestionnaire de fichiers) |
+
+**macOS sans aucune alerte** : `curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash`.
+Gatekeeper ne bloque que les fichiers marqués `com.apple.quarantine`, que les navigateurs posent
+et que `curl` ne pose pas. Le script choisit l'édition et l'architecture, installe dans
+`~/Applications` puis ouvre l'app. Un `.command` livré dans le zip ne servirait à rien : il hérite
+de la quarantaine et Gatekeeper le bloque comme l'app.
 
 ## Comportement de l'app
 

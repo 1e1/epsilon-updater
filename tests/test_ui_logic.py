@@ -69,6 +69,10 @@ def _ui(tmp_path, model="n0110", os_version="16.4.4"):
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(f"http://127.0.0.1:{port}/", wait_until="load")
             page.wait_for_function("typeof planFor === 'function'")  # app.js evaluated
+            # Let the boot fetches (/api/catalog, /api/apps, /api/scripts…) finish. Several tests
+            # detach the device next; a boot fetch landing after that answers 500 ("no calculator
+            # connected"), which the console-error check reads as a failure — on a slow CI runner.
+            page.wait_for_load_state("networkidle")
             try:
                 yield page, errors
             finally:

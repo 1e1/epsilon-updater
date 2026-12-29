@@ -18,6 +18,16 @@ WebUSB**. L'architecture : un **cœur headless** natif qui parle USB/DFU, et **d
 au choix** — une **fenêtre native** (V3) ou une **page web locale** ouverte dans le navigateur
 système (V2, canal de compatibilité).
 
+**Installer** : le zip qui convient se choisit sur la [page de téléchargement](https://1e1.github.io/epsilon-updater/#download)
+ou dans les [releases](https://github.com/1e1/epsilon-updater/releases/latest). Les binaires ne
+sont pas signés (pas de compte développeur payant) : le système avertit au premier lancement. Sur
+Mac, **clic droit sur l'app → Ouvrir** ; tous les cas sont dans la **[FAQ](FAQ.md)**. Sur Mac, cette ligne dans le Terminal
+installe et ouvre l'app **sans aucune alerte** (`--native` après `bash -s --` pour la fenêtre) :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash
+```
+
 > ⚠️ **Contrainte de développement : on ne branche JAMAIS d'USB réel.** Tout se développe et
 > se teste contre un **device DFU virtuel** en mémoire. Voir
 > [`docs/01-specs/emulators-and-usb-analysis.md`](docs/01-specs/emulators-and-usb-analysis.md).
@@ -71,7 +81,7 @@ nwupdater ui      # page locale dans le navigateur (V2)
 | Surface réseau | **aucune** | serveur en loopback |
 | Progression du flash | déterminée (octets écrits/vérifiés) | indéterminée |
 | Gestes bureau (Maj-clic, ⌘Z, glisser-déposer sortant, menus natifs) | oui | non |
-| Plancher système | glibc 2.34 / macOS 13 (roues Qt) | glibc 2.34 / macOS 10.13 (outillage) |
+| Plancher système | glibc 2.34 / macOS 12 (PySide6 6.9.3 figé sur macOS) | glibc 2.34 / macOS 10.13 (outillage) |
 
 Les deux sont livrées et **font la même chose** : la V2 reste le canal de compatibilité pour les
 postes anciens ou verrouillés que les roues Qt excluent — Chromebooks, salles figées, Raspberry Pi
