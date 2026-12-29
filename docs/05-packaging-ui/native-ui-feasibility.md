@@ -139,6 +139,20 @@ Traduction en parc réel :
   2.36) est exclu** — régression nette : le binaire actuel y tourne.
 - PySide6 6.11 exige aussi **Python 3.10 – 3.14** (la CI est en 3.11 ✔).
 
+> **Mesure de décembre 2026 : l'étiquette du wheel ne garantit pas le plancher macOS.** Version
+> minimale réelle (`LC_BUILD_VERSION minos`) des tranches x86_64 :
+>
+> | PySide6 / shiboken6 | Étiquette | minos réel |
+> |---|---|---|
+> | 6.9.3 | `macosx_12_0` | **12.0** (196 binaires sur 196) |
+> | 6.11.3 | `macosx_13_0` | **15.0** (shiboken6) |
+> | 6.12.1 | `macosx_14_0` | **26.0** (shiboken6, liaisons PySide6) ; Qt à 14.4 |
+>
+> La 3.0.2 a livré la 6.12 avec un `LSMinimumSystemVersion` à 12.0 : sur Monterey, l'app native
+> démarrait puis mourait au chargement de shiboken. Depuis, le job `build-native` **fige PySide6 à
+> 6.9.3 sur macOS** et vérifie le plancher 12.0 sur les octets livrés
+> (`nwupdater.tools.binary_floor --macos 12.0`), comme le canal figé.
+
 Le binaire actuel, stdlib pur, n'a **aucun de ces planchers Qt**. Il tourne partout où un Python
 empaquetable tourne — et la cible affichée du projet, ce sont précisément les **postes anciens et
 verrouillés**. Deux sorties possibles, aucune indolore :

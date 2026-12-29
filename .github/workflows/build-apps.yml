@@ -132,6 +132,8 @@ jobs:
           # floor at all. Revisit when the upstream wheel stops aborting.
     runs-on: ${{ matrix.os }}
     continue-on-error: true
+    env:
+      NATIVE_MAC_PYSIDE: "6.9.3"   # see "Freeze PySide6" below; keeps the 12.0 of nwupdater-gui.spec true
     steps:
       - uses: actions/checkout@v7
         with:
@@ -143,6 +145,15 @@ jobs:
 
       - name: Install build deps
         run: python -m pip install --upgrade pip pyinstaller pillow ".[usb,gui,dev]"
+
+      # macOS: PySide6 is FROZEN at 6.9.3, on purpose. The wheel tags lie about the floor — measured
+      # on the x86_64 slices: 6.9.3 tagged macosx_12_0 -> 12.0; 6.11.3 tagged 13_0 -> 15.0; 6.12.1
+      # tagged 14_0 -> 26.0. 3.0.2 shipped 6.12 with an Info.plist promising 12.0, so the native app
+      # started on Monterey and died loading shiboken. 6.9.3 is the last line really at 12.0 (all
+      # binaries). The floor gate after the build catches any bump that raises it again.
+      - name: Freeze PySide6 at the Monterey floor (macOS)
+        if: runner.os == 'macOS'
+        run: python -m pip install "PySide6-Essentials==${{ env.NATIVE_MAC_PYSIDE }}"
 
       - name: Generate icons
         run: python packaging/icon/generate_icons.py --arrow up
@@ -185,6 +196,12 @@ jobs:
         run: |
           NWUPDATER_MAC_ARCH=arm64  pyinstaller packaging/nwupdater-gui.spec --noconfirm --distpath dist-arm64
           NWUPDATER_MAC_ARCH=x86_64 pyinstaller packaging/nwupdater-gui.spec --noconfirm --distpath dist-x86_64
+
+      # The plist declares 12.0 (nwupdater-gui.spec): check the shipped bytes keep that promise, so a
+      # Qt bump that raises the floor fails here instead of crashing on the user's Mac.
+      - name: Verify the system floor (macOS)
+        if: runner.os == 'macOS'
+        run: python -m nwupdater.tools.binary_floor --macos 12.0 dist-arm64 dist-x86_64
 
       - name: Build native app (Windows / Linux)
         if: runner.os != 'macOS'
@@ -363,6 +380,12 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      # Only for .github/release-notes.md: which zip to pick and how to get past the unsigned-app
+      # warning. Without it the release page lists 12 zips and says nothing.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/release-notes.md
+          sparse-checkout-cone-mode: false
       - name: Download all built apps
         uses: actions/download-artifact@v8
         with:
@@ -371,6 +394,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: dist/**/*.zip
+          body_path: .github/release-notes.md
           prerelease: ${{ contains(github.ref_name, '-rc') }}
 
   # Runs after the current release exists, so major-version pruning sees the new tag.

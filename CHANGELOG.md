@@ -6,6 +6,28 @@ Toutes les modifications notables de ce projet sont documentées ici. Le format 
 
 ## [Non publié]
 
+## [3.0.3] - 2026-12-29
+
+### Corrigé
+
+- **macOS 12 à 15 : l'app native ne se lançait pas.** La 3.0.2 embarquait PySide6 6.12, dont
+  shiboken6 et les liaisons exigent en réalité macOS 26.0 (Qt : 14.4), alors que l'app annonçait
+  macOS 12.0. Elle démarrait puis s'arrêtait au chargement de Qt. PySide6 est désormais figé à
+  6.9.3 sur macOS (plancher réel : 12.0), et la CI vérifie ce plancher sur les binaires livrés.
+- **macOS : installation sans alerte Gatekeeper.** `scripts/install-macos.sh`, à lancer par
+  `curl … | bash`, télécharge le bon zip (architecture, version de macOS, édition), l'installe
+  dans `~/Applications` et l'ouvre. Rien n'étant mis en quarantaine, macOS n'affiche pas l'alerte
+  « Apple ne peut pas vérifier… », ce qu'aucun script livré dans le zip ne peut obtenir sans
+  notarisation. Le README et la page de téléchargement du site la donnent ; le site annonce
+  désormais macOS 12 (au lieu de 13) pour la fenêtre native.
+- **FAQ.** `FAQ.md` (et une section « Questions fréquentes » sur le site) : l'alerte macOS « Apple
+  ne peut pas vérifier… » se passe par **clic droit → Ouvrir** jusqu'à macOS 14 (vérifié sur un
+  Mac Intel sous Monterey), par Réglages → Ouvrir quand même à partir de macOS 15 ; installation
+  sans alerte, choix du fichier, Windows, Linux, calculatrice non détectée.
+- **Page de release muette.** Chaque release reprend maintenant `.github/release-notes.md` : quel
+  zip choisir selon le système, et comment passer l'avertissement d'app non signée (le
+  contournement diffère à partir de macOS 15).
+
 ## [3.0.2] - 2026-10-17
 
 ### Corrigé
