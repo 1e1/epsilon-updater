@@ -71,7 +71,7 @@ nwupdater ui      # page locale dans le navigateur (V2)
 | Surface réseau | **aucune** | serveur en loopback |
 | Progression du flash | déterminée (octets écrits/vérifiés) | indéterminée |
 | Gestes bureau (Maj-clic, ⌘Z, glisser-déposer sortant, menus natifs) | oui | non |
-| Plancher système | glibc 2.34 / macOS 13 (roues Qt) | glibc 2.34 / macOS 10.13 (outillage) |
+| Plancher système | glibc 2.34 / macOS 12 (PySide6 6.9.3 figé sur macOS) | glibc 2.34 / macOS 10.13 (outillage) |
 
 Les deux sont livrées et **font la même chose** : la V2 reste le canal de compatibilité pour les
 postes anciens ou verrouillés que les roues Qt excluent — Chromebooks, salles figées, Raspberry Pi

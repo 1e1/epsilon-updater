@@ -6,6 +6,16 @@ Toutes les modifications notables de ce projet sont documentées ici. Le format 
 
 ## [Non publié]
 
+### Corrigé
+
+- **macOS 12 à 15 : l'app native ne se lançait pas.** La 3.0.2 embarquait PySide6 6.12, dont
+  shiboken6 et les liaisons exigent en réalité macOS 26.0 (Qt : 14.4), alors que l'app annonçait
+  macOS 12.0. Elle démarrait puis s'arrêtait au chargement de Qt. PySide6 est désormais figé à
+  6.9.3 sur macOS (plancher réel : 12.0), et la CI vérifie ce plancher sur les binaires livrés.
+- **Page de release muette.** Chaque release reprend maintenant `.github/release-notes.md` : quel
+  zip choisir selon le système, et comment passer l'avertissement d'app non signée (le
+  contournement diffère à partir de macOS 15).
+
 ## [3.0.2] - 2026-10-17
 
 ### Corrigé

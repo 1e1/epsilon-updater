@@ -77,7 +77,8 @@ Aucun compte payant → l'OS affiche un avertissement **une seule fois** :
 
 | OS | Message | Contournement (une fois) |
 |----|---------|--------------------------|
-| macOS | « développeur non identifié » | **Clic droit → Ouvrir** → Ouvrir. (ou `xattr -dr com.apple.quarantine "NumWorks Updater.app"`) |
+| macOS 12 – 14 | « développeur non identifié » | **Clic droit → Ouvrir** → Ouvrir. (ou `xattr -dr com.apple.quarantine "NumWorks Updater.app"`) |
+| macOS 15 + | « Apple n'a pas pu vérifier… » | Clic droit → Ouvrir ne suffit plus : **Réglages Système → Confidentialité et sécurité → Ouvrir quand même** (ou la commande `xattr` ci-dessus) |
 | Windows | « Windows a protégé votre PC » (SmartScreen) | **Informations complémentaires → Exécuter quand même** |
 | Linux | — | `chmod +x "NumWorks Updater"` puis lancer (selon le gestionnaire de fichiers) |
 
