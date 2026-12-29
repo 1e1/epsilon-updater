@@ -16,7 +16,8 @@ Toutes les modifications notables de ce projet sont documentées ici. Le format 
   `curl … | bash`, télécharge le bon zip (architecture, version de macOS, édition), l'installe
   dans `~/Applications` et l'ouvre. Rien n'étant mis en quarantaine, macOS n'affiche pas l'alerte
   « Apple ne peut pas vérifier… », ce qu'aucun script livré dans le zip ne peut obtenir sans
-  notarisation.
+  notarisation. Le README et la page de téléchargement du site la donnent ; le site annonce
+  désormais macOS 12 (au lieu de 13) pour la fenêtre native.
 - **Page de release muette.** Chaque release reprend maintenant `.github/release-notes.md` : quel
   zip choisir selon le système, et comment passer l'avertissement d'app non signée (le
   contournement diffère à partir de macOS 15).

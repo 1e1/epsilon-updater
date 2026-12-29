@@ -137,6 +137,7 @@
     text-decoration:none; color:var(--ink); font-weight:600; }
   .older a:hover { border-color:var(--accent); }
   .dl-note { margin-top:16px; color:var(--muted); font-size:.9rem; }
+  .dl-note code { word-break:break-all; user-select:all; }
 
   /* Features */
   .feat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:16px; }
@@ -250,7 +251,7 @@
     <div class="older" id="dl-older"></div>
     <p class="dl-note">
       <span id="ver"></span>
-      <span data-i18n="dl_unsigned">Binaires non signés (pas de compte de signature payant) : au premier lancement, votre système peut afficher un avertissement « développeur non identifié ».</span>
+      <span data-i18n="dl_unsigned">Binaires non signés (pas de compte de signature payant) : au premier lancement, votre système affiche un avertissement (sur macOS : « Apple ne peut pas vérifier… »). Sur Mac, cette ligne collée dans le Terminal installe l'app sans aucune alerte : <code>curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash</code></span>
       <a href="https://github.com/1e1/epsilon-updater/blob/HEAD/docs/05-packaging-ui/desktop-app.md" target="_blank" rel="noopener" data-i18n="dl_help">Comment l'ouvrir →</a>
     </p>
   </section>
@@ -300,7 +301,7 @@
     dl_h: "Download", dl_s: "The file that suits this computer is already selected; you can change it.",
     dl_btn: "Download", dl_choose: "Not the right file? Choose…", dl_os: "System", dl_arch: "Processor",
     dl_ed: "App edition", dl_sig: "What your browser reveals", dl_all_t: "All files in this release",
-    dl_unsigned: "Unsigned binaries (no paid signing account): on first launch your system may show an “unidentified developer” warning.",
+    dl_unsigned: "Unsigned binaries (no paid signing account): on first launch your system shows a warning (on macOS: “Apple cannot check it…”). On a Mac, this line pasted into Terminal installs the app with no warning at all: <code>curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash</code>",
     dl_help: "How to open it →",
     fl1: "Source code", fl2: "Documentation", fl3: "Releases", fl4: "Disclaimer", fl5: "Security",
     foot: "Independent project, not affiliated with NumWorks SAS. “NumWorks” is a trademark of its owner, used descriptively. Licensed under MIT — with no warranty."
@@ -350,7 +351,7 @@
   // Measured floors (docs/05-packaging-ui/desktop-app.md): [macOS, Windows, Linux].
   var FLOOR = {
     browser: { mac: [10, 13], win: [8, 1], linux: "glibc 2.34 (Ubuntu 22.04+)" },
-    native: { mac: [13, 0], win: [10, 0], linux: "glibc 2.34 (Ubuntu 22.04+)" },
+    native: { mac: [12, 0], win: [10, 0], linux: "glibc 2.34 (Ubuntu 22.04+)" },
     legacy: { mac: [10, 12], win: [8, 1], linux: "glibc 2.17 (Ubuntu 14.04+, CentOS 7)" }
   };
   var TXT = {

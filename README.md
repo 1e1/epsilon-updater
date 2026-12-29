@@ -18,6 +18,16 @@ WebUSB**. L'architecture : un **cœur headless** natif qui parle USB/DFU, et **d
 au choix** — une **fenêtre native** (V3) ou une **page web locale** ouverte dans le navigateur
 système (V2, canal de compatibilité).
 
+**Installer** : le zip qui convient se choisit sur la [page de téléchargement](https://1e1.github.io/epsilon-updater/#download)
+ou dans les [releases](https://github.com/1e1/epsilon-updater/releases/latest). Les binaires ne
+sont pas signés (pas de compte développeur payant) : le système avertit au premier lancement, voir
+[`desktop-app.md`](docs/05-packaging-ui/desktop-app.md). Sur Mac, cette ligne dans le Terminal
+installe et ouvre l'app **sans aucune alerte** (`--native` après `bash -s --` pour la fenêtre) :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/1e1/epsilon-updater/main/scripts/install-macos.sh | bash
+```
+
 > ⚠️ **Contrainte de développement : on ne branche JAMAIS d'USB réel.** Tout se développe et
 > se teste contre un **device DFU virtuel** en mémoire. Voir
 > [`docs/01-specs/emulators-and-usb-analysis.md`](docs/01-specs/emulators-and-usb-analysis.md).
