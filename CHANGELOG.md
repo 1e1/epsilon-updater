@@ -6,6 +6,8 @@ Toutes les modifications notables de ce projet sont documentées ici. Le format 
 
 ## [Non publié]
 
+## [3.0.3] - 2026-12-29
+
 ### Corrigé
 
 - **macOS 12 à 15 : l'app native ne se lançait pas.** La 3.0.2 embarquait PySide6 6.12, dont
